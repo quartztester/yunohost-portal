@@ -28,6 +28,9 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   if (to.name === 'login') {
     if (isLoggedIn.value) {
+      if (to.query.r) {
+        return navigateTo(atob(to.query.r as string), { external: true })
+      }
       return navigateTo('/')
     }
   } else if (!isLoggedIn.value && !(to.meta.public && settings.value.public)) {
